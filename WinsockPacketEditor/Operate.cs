@@ -17121,6 +17121,48 @@ namespace WinsockPacketEditor
 
                 #endregion
 
+                #region//获取封包数据字符串（文本）
+
+                /// <summary>
+                /// 获取封包数据字符串（文本）。按 UTF-8 解码，不可打印的字节替换成「·」——
+                /// 与十六进制面板的「文本」页签（WebUI 的 HexPanel）保持同一套规则：
+                /// 制表 / 换行留着（HTTP 头靠它们分行），其余控制字符与替换字符换成中点。
+                /// </summary>
+                public static string GetPacketData_Text(ReadOnlySpan<byte> bBuff)
+                {
+                    if (bBuff.Length == 0)
+                    {
+                        return string.Empty;
+                    }
+
+                    try
+                    {
+                        string s = SystemConfig.BytesToString(EncodingFormat.UTF8, bBuff);
+                        char[] chars = s.ToCharArray();
+
+                        for (int i = 0; i < chars.Length; i++)
+                        {
+                            char c = chars[i];
+
+                            if ((c <= '\u0008') || (c == '\u000B') || (c == '\u000C')
+                                || ((c >= '\u000E') && (c <= '\u001F')) || (c == '\u007F') || (c == '\uFFFD'))
+                            {
+                                chars[i] = '\u00B7';
+                            }
+                        }
+
+                        return new string(chars);
+                    }
+                    catch (Exception ex)
+                    {
+                        Operate.DoLog(nameof(GetPacketData_Text), ex);
+                    }
+
+                    return string.Empty;
+                }
+
+                #endregion
+
                 #region//获取 SockAddr 对应的 IP 地址和端口
 
                 public static string GetIPString_BySocketAddr(int pSocket, Operate.PacketConfig.Packet.SockAddr pAddr, Operate.PacketConfig.Packet.PacketType pType)
@@ -18461,7 +18503,7 @@ namespace WinsockPacketEditor
                     return await SaveListToCsv_Dialog(
                         all.Count,
                         FileName,
-                        UI.T("CsvColumn.Packet", "时间戳,类别,套接字,源地址,目的地址,长度,数据"),
+                        UI.T("CsvColumn.Packet", "时间戳,类别,套接字,源地址,目的地址,长度,数据,文本"),
                         data,
                         (PacketInfo p) => new[]
                         {
@@ -18472,6 +18514,7 @@ namespace WinsockPacketEditor
                             p.PacketTo ?? string.Empty,
                             p.PacketLen.ToString(),
                             SystemConfig.BytesToString(PacketConfig.Packet.EncodingFormat.Hex, p.PacketBuffer),
+                            PacketConfig.Packet.GetPacketData_Text(p.PacketBuffer),
                         });
                 }
 

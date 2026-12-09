@@ -75,7 +75,7 @@ namespace WinsockPacketEditor
             d["CsvColumn.FilterLog"] = "Thời gian,Bộ lọc,Hành động,Khớp,Loại,Độ dài";
             d["CsvColumn.ProxyLog"] = "Thời gian,Tài khoản,Địa chỉ IP,Nội dung";
             d["CsvColumn.Proxy"] = "Thời gian,Loại,Socket,Client,Server,Độ dài,Dữ liệu";
-            d["CsvColumn.Packet"] = "Thời gian,Loại,Socket,Từ,Đến,Độ dài,Dữ liệu";
+            d["CsvColumn.Packet"] = "Thời gian,Loại,Socket,Từ,Đến,Độ dài,Dữ liệu,Văn bản";
             d["CsvColumn.BatchAccounts"] = "Tên đăng nhập,Mật khẩu,Hết hạn";
             d["FilterListFile"] = "Tệp danh sách bộ lọc";
             d["Password.Incorrect"] = "Sai mật khẩu";

@@ -75,7 +75,7 @@ namespace WinsockPacketEditor
             d["CsvColumn.FilterLog"] = "時刻,フィルター名,動作,一致,種別,長さ";
             d["CsvColumn.ProxyLog"] = "時刻,アカウント,IP アドレス,内容";
             d["CsvColumn.Proxy"] = "時刻,種別,ソケット,クライアント,サーバー,長さ,データ";
-            d["CsvColumn.Packet"] = "時刻,種別,ソケット,送信元,宛先,長さ,データ";
+            d["CsvColumn.Packet"] = "時刻,種別,ソケット,送信元,宛先,長さ,データ,テキスト";
             d["CsvColumn.BatchAccounts"] = "ユーザー名,パスワード,有効期限";
             d["FilterListFile"] = "フィルター一覧ファイル";
             d["Password.Incorrect"] = "パスワードが違います";
