@@ -75,7 +75,7 @@ namespace WinsockPacketEditor
             d["CsvColumn.FilterLog"] = "Log Time,Filter Name,Action,Match,Type,Length";
             d["CsvColumn.ProxyLog"] = "Log Time,Account,IP Address,Content";
             d["CsvColumn.Proxy"] = "Time,Type,Socket,Client Addr,Server Addr,Length,Data";
-            d["CsvColumn.Packet"] = "Time,Type,Socket,From,To,Length,Data";
+            d["CsvColumn.Packet"] = "Time,Type,Socket,From,To,Length,Data,Text";
             d["CsvColumn.BatchAccounts"] = "Username,Password,Expiry Time";
             d["FilterListFile"] = "Filter List File";
             d["Password.Incorrect"] = "Incorrect password";

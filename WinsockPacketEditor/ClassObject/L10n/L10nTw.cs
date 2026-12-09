@@ -81,7 +81,7 @@ namespace WinsockPacketEditor
             d["CsvColumn.FilterLog"] = "記錄時間,濾鏡名稱,動作,匹配數,類別,長度";
             d["CsvColumn.ProxyLog"] = "記錄時間,賬號,IP地址,日誌內容";
             d["CsvColumn.Proxy"] = "時間戳,類別,通訊端,客戶端地址,服務端地址,長度,資料";
-            d["CsvColumn.Packet"] = "時間戳,類別,通訊端,源地址,目的地址,長度,資料";
+            d["CsvColumn.Packet"] = "時間戳,類別,通訊端,源地址,目的地址,長度,資料,文字";
             d["CsvColumn.BatchAccounts"] = "賬號,密碼,到期時間";
             d["FilterListFile"] = "濾鏡列表檔案";
             d["Password.Incorrect"] = "密碼錯誤";
