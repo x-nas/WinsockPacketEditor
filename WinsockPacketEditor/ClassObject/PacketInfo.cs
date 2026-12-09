@@ -18,12 +18,22 @@ namespace WinsockPacketEditor
         ///   · 界面按 Id 定位选中行
         ///   · 将来过桥时，前端只收元数据，需要字节时再按 Id 回来取
         ///
-        /// 【语义】只在本次运行内唯一，不持久化、不跨进程、重启后从 1 重新开始。
+        /// 【语义】只在本次运行内唯一，不持久化、不跨进程、重启后从 1 重新开始；
+        /// 清空封包列表后也会归零，下一次捕获重新从 1 开始。
         /// 落库的 SendCollection / WareHouse 用的是显式列名，读回来的实例会拿到新 Id，这是预期行为。
         ///
         /// Hook 线程会并发构造 PacketInfo，所以用 Interlocked 自增。
         /// </summary>
         public long Id { get; } = System.Threading.Interlocked.Increment(ref _seq);
+
+        /// <summary>
+        /// 清空封包列表后把运行期序号归零，下一次捕获从 1 开始。
+        /// 调用方必须保证列表已经空了，否则新序号会与残留行重复。
+        /// </summary>
+        public static void ResetIdSequence()
+        {
+            System.Threading.Interlocked.Exchange(ref _seq, 0);
+        }
 
         #endregion
 

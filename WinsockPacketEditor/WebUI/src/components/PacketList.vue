@@ -105,8 +105,8 @@ const OVERSCAN = 8
 /*
   ⚠️ <b>序号列 84px 是量出来的，别随手改回 74。</b>
 
-  序号是 ProxyInfo.Id / PacketInfo.Id —— 运行期自增、<b>停止再开始代理也不复位</b>，
-  只有重启程序才归零，所以抓一整天很容易上到九位十位。
+  序号是 ProxyInfo.Id / PacketInfo.Id —— 运行期自增。代理停止再开始也不复位；
+  封包列表清空后会归 1（Operate.PacketConfig.List.ClearPacketList 里复位 PacketInfo 的序号）。
   74px 时实测（Consolas 12px）：8 位刚好放下，<b>9 位（一亿）开始截断</b>成省略号。
   84px 装得下 10 位（10 位实测占 82px），约 43 亿 ——
   按 3000 包/秒连续抓要 16 天才用得完。代价是最后那个弹性的「数据」列少 10px。
