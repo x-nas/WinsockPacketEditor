@@ -18101,11 +18101,13 @@ namespace WinsockPacketEditor
                             Operate.SystemConfig.InvokeAction(() =>
                             {
                                 Operate.PacketConfig.List.lstPacketInfo.Clear();
+                                PacketInfo.ResetIdSequence();
                             });
                         }
                         else
                         {
                             Operate.PacketConfig.List.lstPacketInfo.Clear();
+                            PacketInfo.ResetIdSequence();
                         }                        
                     }
                     catch (Exception ex)
